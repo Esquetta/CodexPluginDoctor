@@ -4,6 +4,12 @@ All notable changes to `codex-plugin-doctor` are documented here.
 
 This changelog groups the shipped work into product-level release blocks instead of repeating every low-level git diff in isolation.
 
+## [1.92.2] - 2026-12-10
+
+### Security
+
+- `fast-xml-parser` must be 5.12.1 or later instead of 5.11.0 or later, which fixes GHSA-7cfw-w2rf-f3jc: with 5.12.0 and earlier, an SVG branding asset with a long run of whitespace and stray `=` signs in a tag made the XML check in `doctor submission` and `doctor submission archive`, and so in the GitHub Action's `submission` and `submission-archive` inputs, take time that grows with the square of its size (a 160 KB tag took 7 seconds), so a crafted asset up to the 5 MB limit could stall the command; it also fixes GHSA-474x-hrwr-fgx4, which needs a parser option Doctor does not use. A fresh install already got 5.12.1, so this matters where a lockfile pins an older parser. `npm audit` reports no other known vulnerability in the runtime or development dependencies
+
 ## [1.92.1] - 2026-11-20
 
 ### Fixed
